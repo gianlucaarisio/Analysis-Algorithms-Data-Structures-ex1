@@ -25,7 +25,6 @@ cols_to_convert = ['ID (uint64_t)', 'FIELD1 (float)', 'FIELD2 (int64_t)', 'FIELD
 for col in cols_to_convert:
     df[col] = df[col].replace('N/D', np.nan)
     df[col] = pd.to_numeric(df[col])
-
 # --- 2. Configurazione del Grafico ---
 
 # Impostazione dello stile per un look pulito e professionale
@@ -36,7 +35,7 @@ except OSError:
     plt.style.use('ggplot')
 
 # Creazione della figura e degli assi con alta risoluzione (DPI) per qualità di stampa
-fig, ax = plt.subplots(figsize=(10, 6), dpi=300)
+fig, ax = plt.subplots(figsize=(7, 4.2), dpi=200)
 
 # Definizione di stili distinti per ogni serie (colore e marcatore)
 # Uso colori ad alto contrasto e marcatori chiari.
@@ -59,8 +58,8 @@ for style in styles:
             label=style['label'],
             color=style['color'],
             marker=style['marker'],
-            markersize=7,     # Dimensione del marcatore
-            linewidth=2,      # Spessore della linea
+            markersize=1,     # Dimensione del marcatore
+            linewidth=0.4,      # Spessore della linea
             linestyle='-',    # Linea solida
             alpha=0.9         # Leggera trasparenza
            )
@@ -70,15 +69,15 @@ for style in styles:
 # Configurazione Asse X (usando le posizioni discrete e le etichette originali di k)
 ax.set_xticks(x_positions)
 ax.set_xticklabels(df['k'].astype(str), fontsize=10)
-ax.set_xlabel("Valore di k (Soglia Ibrida)", fontsize=12, fontweight='bold', labelpad=10)
+ax.set_xlabel("Valore di k (Soglia Ibrida)", fontsize=11, fontweight='bold', labelpad=10)
 
 # Configurazione Asse Y
-ax.set_ylabel("Tempo di Esecuzione (secondi)", fontsize=12, fontweight='bold', labelpad=10)
+ax.set_ylabel("Tempo di Esecuzione (secondi)", fontsize=11, fontweight='bold', labelpad=10)
 # Aggiungo un po' di margine superiore per evitare che i punti più alti tocchino il bordo
 ax.set_ylim(bottom=0, top=df[cols_to_convert].max().max() * 1.1) 
 
 # Titolo (opzionale ma raccomandato per professionalità)
-ax.set_title("Analisi Prestazioni Algoritmo Ibrido (Selection Sort + Quick Sort)", fontsize=14, pad=15)
+ax.set_title("Analisi Prestazioni Algoritmo Ibrido (Selection Sort + Quick Sort)", fontsize=13, pad=15)
 
 # Griglia
 ax.grid(True, which='major', linestyle='--', linewidth=0.6, color='gray', alpha=0.5)
@@ -102,7 +101,7 @@ plt.subplots_adjust(bottom=0.22)
 
 # Salvataggio dell'immagine ad alta risoluzione
 output_filename = 'grafico_performance_ibrido.png'
-plt.savefig(output_filename, dpi=300, bbox_inches='tight')
+plt.savefig(output_filename, dpi=200, bbox_inches='tight')
 print(f"Grafico salvato come '{output_filename}'")
 
 # Mostra il grafico a video (se l'ambiente lo supporta)
